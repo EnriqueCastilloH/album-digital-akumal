@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101214">
+
+  <title>Recuerdos de la Posada | Akumal Bay Beach & Spa Resort</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #101214;
+      --background-light: #171a1d;
+      --gold: #c9a66b;
+      --gold-light: #e4c58e;
+      --white: #f5f2ec;
+      --gray: #aaa9a5;
+      --border: rgba(201,166,107,.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* LUCES NAVIDEÑAS */
+
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: -2%;
+      width: 104%;
+      height: 24px;
+      border-top: 1px solid rgba(228,197,142,.6);
+      border-radius: 50%;
+      transform: rotate(1deg);
+    }
+
+    .light {
+      position: relative;
+      margin-top: 15px;
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 45% 45%;
+      background: #e4c58e;
+      box-shadow: 0 0 9px #e4c58e, 0 0 18px rgba(228,197,142,.7);
+      animation: twinkle 2s infinite alternate;
+    }
+
+    .light:nth-child(2n) {
+      background: #d8e8d0;
+      box-shadow: 0 0 9px #d8e8d0, 0 0 16px rgba(216,232,208,.6);
+      animation-delay: .8s;
+    }
+
+    .light:nth-child(3n) {
+      background: #b76e65;
+      box-shadow: 0 0 9px #b76e65, 0 0 16px rgba(183,110,101,.5);
+      animation-delay: 1.2s;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .55; filter: brightness(.8); }
+      to { opacity: 1; filter: brightness(1.5); }
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 70px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(105,79,42,.22), transparent 55%),
+        linear-gradient(180deg, #101214 0%, #17191a 55%, #101214 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(201,166,107,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -190px;
+      left: -150px;
+    }
+
+    .hero::after {
+      bottom: -200px;
+      right: -150px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      width: 100%;
+    }
+
+    .logo-container {
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hotel-logo {
+      display: block;
+      width: min(260px, 70%);
+      max-height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(0,0,0,.4));
+    }
+
+    .top-label {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(55px, 9vw, 100px);
+      font-weight: 400;
+      line-height: .95;
+      color: var(--white);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(27px, 5vw, 43px);
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 25px;
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 1px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .hero-description {
+      max-width: 570px;
+      margin: 0 auto;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .christmas-greeting {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-style: italic;
+      margin-top: 25px;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 35px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      font-size: 20px;
+      margin-top: 8px;
+      animation: down 1.5s infinite;
+    }
+
+    @keyframes down {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* DETALLES NAVIDEÑOS */
+
+    .ornament {
+      position: absolute;
+      color: var(--gold);
+      opacity: .55;
+      font-size: 30px;
+      pointer-events: none;
+    }
+
+    .ornament.one {
+      top: 23%;
+      left: 9%;
+    }
+
+    .ornament.two {
+      top: 35%;
+      right: 9%;
+      font-size: 23px;
+    }
+
+    .ornament.three {
+      bottom: 17%;
+      left: 14%;
+      font-size: 22px;
+    }
+
+    .ornament.four {
+      bottom: 22%;
+      right: 14%;
+      font-size: 28px;
+    }
+
+    /* SECCIONES */
+
+    .section {
+      padding: 95px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(37px, 6vw, 55px);
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 850px;
+      margin: 55px auto 0;
+    }
+
+    .step-card {
+      background: linear-gradient(145deg, #1a1d20, #141719);
+      border: 1px solid var(--border);
+      padding: 40px 25px;
+      transition: .3s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 45px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .step-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin-bottom: 13px;
+    }
+
+    .step-card p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--gray);
+      font-weight: 300;
+    }
+
+    /* BOTONES */
+
+    .button {
+      display: inline-block;
+      padding: 17px 28px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: .3s;
+      margin: 10px;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: #171513;
+    }
+
+    .button:hover {
+      background: var(--gold-light);
+      color: #171513;
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .button-area {
+      margin-top: 40px;
+    }
+
+    /* GALERÍA */
+
+    .gallery-section {
+      background: #15181a;
+      border-top: 1px solid rgba(201,166,107,.12);
+      border-bottom: 1px solid rgba(201,166,107,.12);
+    }
+
+    .gallery-symbol {
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    /* MENSAJE FINAL */
+
+    .final-section {
+      position: relative;
+      padding: 110px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(105,79,42,.18), transparent 65%),
+        #101214;
+    }
+
+    .final-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 7vw, 65px);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .final-section p {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 2;
+      max-width: 570px;
+      margin: auto;
+      font-weight: 300;
+    }
+
+    .final-decoration {
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 25px;
+      letter-spacing: 12px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b0d0e;
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      color: var(--gray);
+      font-size: 9px;
+      letter-spacing: 3px;
+      line-height: 2.5;
+    }
+
+    footer .footer-name {
+      color: var(--gold-light);
+    }
+
+    /* NIEVE SUTIL */
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: rgba(255,255,255,.65);
+      pointer-events: none;
+      z-index: 10;
+      animation: snowfall linear infinite;
+      text-shadow: 0 0 5px rgba(255,255,255,.5);
+    }
+
+    @keyframes snowfall {
+      to {
+        transform: translateY(110vh) translateX(35px);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        min-height: 95vh;
+        padding-top: 95px;
+      }
+
+      .hotel-logo {
+        width: min(210px, 75%);
+        max-height: 120px;
+      }
+
+      .top-label {
+        font-size: 8px;
+        letter-spacing: 3px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .hero-description {
+        font-size: 12px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+      }
+
+      .section {
+        padding: 75px 20px;
+      }
+
+      .ornament {
+        font-size: 21px;
+      }
+
+      .button {
+        display: block;
+        max-width: 300px;
+        margin: 12px auto;
+        padding: 16px 12px;
+        font-size: 9px;
+      }
+
+      .scroll-indicator {
+        bottom: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LUCES NAVIDEÑAS -->
+  <div class="lights" aria-hidden="true">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+  </div>
+
+  <!-- PORTADA -->
+  <header class="hero">
+
+    <span class="ornament one" aria-hidden="true">✧</span>
+    <span class="ornament two" aria-hidden="true">❄</span>
+    <span class="ornament three" aria-hidden="true">✦</span>
+    <span class="ornament four" aria-hidden="true">✧</span>
+
+    <div class="hero-content">
+
+      <div class="logo-container">
+        <img
+          src="Akumal1.jpg"
+          alt="Logotipo de Akumal Bay Beach & Wellness Resort"
+          class="hotel-logo"
+        >
+      </div>
+
+      <p class="top-label">Akumal Bay Beach & Wellness Resort</p>
+
+      <p class="eyebrow">Una celebración para recordar</p>
+
+      <h1>Nuestros recuerdos</h1>
+
+      <div class="subtitle">Posada Akumal Bay</div>
+
+      <div class="gold-line"></div>
+
+      <p class="hero-description">
+        Esta noche está llena de momentos especiales, sonrisas y experiencias
+        que merecen permanecer para siempre. Comparte tus fotografías y videos
+        y forma parte de los recuerdos de nuestra celebración.
+      </p>
+
+      <p class="christmas-greeting">
+        ✨ Feliz Navidad y felices recuerdos ✨
+      </p>
+
+    </div>
+
+    <div class="scroll-indicator">
+      Descubre más
+      <span>⌄</span>
+    </div>
+
+  </header>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section">
+
+    <p class="eyebrow">Comparte la experiencia</p>
+
+    <h2 class="section-title">Tus recuerdos también cuentan</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="section-description">
+      Queremos conservar los mejores momentos de esta celebración.
+      Participar es muy sencillo: puedes compartir tus fotografías y videos
+      desde tu celular, sin necesidad de instalar ninguna aplicación.
+    </p>
+
+    <div class="steps">
+
+      <article class="step-card">
+        <div class="step-number">01</div>
+        <h3>Comparte tus momentos</h3>
+        <p>
+          Selecciona el botón para subir tus fotografías o videos.
+          Podrás elegir los recuerdos que quieras compartir desde tu dispositivo.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-number">02</div>
+        <h3>Revive la celebración</h3>
+        <p>
+          Entra a nuestra galería para descubrir los momentos compartidos
+          por los invitados y revivir juntos esta noche especial.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- BOTONES MEGA -->
+  <section class="section gallery-section">
+
+    <div class="gallery-symbol">✧</div>
+
+    <p class="eyebrow">Una noche, miles de recuerdos</p>
+
+    <h2 class="section-title">Momentos inolvidables</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="section-description">
+      Cada fotografía cuenta una historia. Ayúdanos a reunir todos esos
+      momentos especiales en un solo lugar.
+    </p>
+
+    <div class="button-area">
+
+      <a
+        class="button primary"
+        href="https://mega.nz/filerequest/LJg8VHqvp_A"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ↑ &nbsp; SUBIR MIS RECUERDOS
+      </a>
+
+      <a
+        class="button"
+        href="https://mega.nz/folder/QRhXBAjK#PFRCoRbxbCs14-32L4alkg"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ✧ &nbsp; VER LOS RECUERDOS
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- MENSAJE FINAL -->
+  <section class="final-section">
+
+    <div class="final-decoration">✧ ❄ ✧</div>
+
+    <p class="eyebrow">Akumal Bay · Navidad</p>
+
+    <h2>Una noche para recordar</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Gracias por ser parte de esta celebración. Que la alegría de esta noche,
+      las sonrisas compartidas y cada momento especial permanezcan en nuestra
+      memoria mucho tiempo después de que termine la fiesta.
+    </p>
+
+    <p style="margin-top: 28px; color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 23px; font-style: italic;">
+      Los mejores recuerdos se construyen juntos.
+    </p>
+
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p class="footer-name">AKUMAL BAY BEACH & WELLNESS RESORT</p>
+    <p>POSADA AKUMAL BAY · RECUERDOS QUE PERDURAN</p>
+    <p>Con cariño, gracias por compartir esta celebración.</p>
+  </footer>
+
+  <!-- NIEVE DECORATIVA -->
+  <script>
+    const snowSymbols = ["❄", "·", "✧"];
+    const snowCount = 22;
+
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement("span");
+      snow.className = "snow";
+      snow.textContent = snowSymbols[
+        Math.floor(Math.random() * snowSymbols.length)
+      ];
+
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = (7 + Math.random() * 12) + "px";
+      snow.style.opacity = (0.25 + Math.random() * 0.55).toString();
+      snow.style.animationDuration = (9 + Math.random() * 14) + "s";
+      snow.style.animationDelay = (-Math.random() * 15) + "s";
+
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
